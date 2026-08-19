@@ -66,6 +66,20 @@ npm run profile      # dois personagens, 14 dias, dois perfis diferentes
 - **Combate**: deliberadamente fora do MVP (sec. 21). O que existe e o modelo de
   dano por tipo (`damage`), que ja alimenta reacoes.
 
-Documentacao: [arquitetura](docs/arquitetura.md) ·
+## Documento geral (site)
+
+`site/index.html` e o documento geral do projeto — visao, pilares, sistemas,
+arquitetura, escopo do MVP e metricas — em uma pagina estatica autossuficiente
+(sem build, sem dependencia alem das fontes do Google Fonts).
+
+Deploy no Netlify, de dois jeitos:
+
+- **arrastar e soltar**: jogue a pasta `site/` em <https://app.netlify.com/drop>;
+- **conectando o repositorio**: o `netlify.toml` na raiz ja define
+  `publish = "site"` e nenhum comando de build.
+
+Para ver localmente: `python3 -m http.server -d site 8000`.
+
+Documentacao tecnica: [arquitetura](docs/arquitetura.md) ·
 [como escrever conteudo](docs/conteudo.md) ·
 [escopo, metricas e achados do MVP](docs/mvp.md)
