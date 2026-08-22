@@ -64,8 +64,9 @@ export function runReactions(context: EvalContext, maxCascade = 2): ReactionRunR
       if (firstTime) context.character.discoveredReactions.push(reaction.id);
 
       // A pista vem antes dos numeros: o jogador ve o fenomeno, nao a formula.
-      log(context, reaction.clue);
-      if (!context.character.seenClues.includes(reaction.clue)) context.character.seenClues.push(reaction.clue);
+      const clue = Array.isArray(reaction.clue) ? context.rng.pick(reaction.clue) : reaction.clue;
+      log(context, clue);
+      if (!context.character.seenClues.includes(clue)) context.character.seenClues.push(clue);
 
       applyEffects(reaction.effects, context, reaction.id);
 
@@ -78,7 +79,7 @@ export function runReactions(context: EvalContext, maxCascade = 2): ReactionRunR
         });
       }
 
-      fired.push({ id: reaction.id, name: reaction.name, clue: reaction.clue, firstTime });
+      fired.push({ id: reaction.id, name: reaction.name, clue, firstTime });
       firedThisPass += 1;
       refreshContext(context);
     }

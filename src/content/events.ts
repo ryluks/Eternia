@@ -18,18 +18,19 @@ export const EVENTS: EventDef[] = [
     name: 'Ruas Vazias',
     regionId: REGION,
     weight: 4,
-    intro: 'As ruas estao como sempre: abertas, cinzentas, sem ninguem.',
+    intro: 'As ruas estão como sempre: abertas, cinzentas, sem ninguém.',
     outcomes: [
       {
         id: 'nada',
         valence: 'NEUTRAL',
         weight: 4,
         commonplace: true,
-        text: 'Voce andou o dia inteiro e nao aconteceu nada.',
+        text: 'Você andou o dia inteiro e não aconteceu nada.',
         effects: [{ kind: 'counter', id: 'resources', delta: 1 }],
       },
       {
         id: 'moeda_no_chao',
+        conditions: [{ kind: 'item', typeId: 'moeda_de_dois_destinos', absent: true }],
         valence: 'BOON',
         weight: 2,
         text: 'Uma moeda no meio-fio, virada para cima.',
@@ -40,10 +41,10 @@ export const EVENTS: EventDef[] = [
         valence: 'STRANGE',
         weight: 1.5,
         luckWindow: { max: 15 },
-        text: 'Voce passou pela mesma esquina tres vezes andando reto.',
+        text: 'Você passou pela mesma esquina três vezes andando reto.',
         effects: [
           { kind: 'attrBase', attribute: 'INSTABILITY', delta: 4 },
-          { kind: 'timeline', text: 'A mesma esquina, tres vezes.' },
+          { kind: 'timeline', text: 'A mesma esquina, três vezes.' },
         ],
       },
     ],
@@ -51,21 +52,22 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'predio_abandonado',
-    name: 'Predio Abandonado',
+    name: 'Prédio Abandonado',
     regionId: REGION,
     weight: 3,
-    intro: 'A porta do predio esta aberta, e a escada continua depois do ultimo andar.',
+    intro: 'A porta do prédio está aberta, e a escada continua depois do último andar.',
     outcomes: [
       {
         id: 'apartamento_vazio',
         valence: 'NEUTRAL',
         weight: 3,
         commonplace: true,
-        text: 'Um apartamento vazio, com moveis no lugar e nenhuma poeira.',
+        text: 'Um apartamento vazio, com móveis no lugar e nenhuma poeira.',
         effects: [{ kind: 'counter', id: 'resources', delta: 2 }],
       },
       {
         id: 'lanterna',
+        conditions: [{ kind: 'item', typeId: 'lanterna_vazia', absent: true }],
         valence: 'BOON',
         weight: 2,
         text: 'Uma lanterna sobre a pia, sem pilha, apontada para a porta.',
@@ -73,10 +75,11 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'andar_a_mais',
+        conditions: [{ kind: 'item', typeId: 'chave_sem_porta', absent: true }],
         valence: 'STRANGE',
         weight: 1.2,
         luckWindow: { min: -100, max: 0 },
-        text: 'Voce subiu um andar que nao existe visto de fora.',
+        text: 'Você subiu um andar que não existe visto de fora.',
         effects: [
           { kind: 'grantItem', typeId: 'chave_sem_porta' },
           { kind: 'attrBase', attribute: 'INSTABILITY', delta: 6 },
@@ -86,7 +89,7 @@ export const EVENTS: EventDef[] = [
         id: 'escada_cede',
         valence: 'BANE',
         weight: 1,
-        text: 'O degrau cedeu e voce caiu meio andar.',
+        text: 'O degrau cedeu e você caiu meio andar.',
         effects: [{ kind: 'damage', damageType: TAGS.PESADO, amount: 8 }],
       },
     ],
@@ -94,24 +97,25 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'estacao_silenciosa',
-    name: 'Estacao Silenciosa',
+    name: 'Estação Silenciosa',
     regionId: REGION,
     weight: 3,
-    intro: 'A estacao anuncia trens que nao chegam. O painel esta certo sobre os horarios.',
+    intro: 'A estação anuncia trens que não chegam. O painel está certo sobre os horários.',
     outcomes: [
       {
         id: 'espera',
         valence: 'NEUTRAL',
         weight: 3,
         commonplace: true,
-        text: 'Voce esperou o trem junto com mais ninguem.',
+        text: 'Você esperou o trem junto com mais ninguém.',
         effects: [{ kind: 'attrBase', attribute: 'MIND', delta: 1 }],
       },
       {
         id: 'relogio',
+        conditions: [{ kind: 'item', typeId: 'relogio_sem_ponteiros', absent: true }],
         valence: 'BOON',
         weight: 2,
-        text: 'Debaixo do banco, um relogio sem ponteiros, ainda funcionando.',
+        text: 'Debaixo do banco, um relógio sem ponteiros, ainda funcionando.',
         effects: [{ kind: 'grantItem', typeId: 'relogio_sem_ponteiros' }],
       },
       {
@@ -119,7 +123,7 @@ export const EVENTS: EventDef[] = [
         valence: 'STRANGE',
         weight: 1.5,
         conditions: [{ kind: 'attr', attribute: 'ESSENCE', op: '>', value: 25 }],
-        text: 'Alguma coisa se mexeu sob a plataforma e ficou parada quando voce olhou.',
+        text: 'Alguma coisa se mexeu sob a plataforma e ficou parada quando você olhou.',
         effects: [{ kind: 'offerPact', id: 'pacto_da_coisa_sob_a_estacao' }],
       },
     ],
@@ -137,11 +141,12 @@ export const EVENTS: EventDef[] = [
         valence: 'BOON',
         weight: 2,
         commonplace: true,
-        text: 'O beco cortou caminho e te deixou perto de onde voce queria estar.',
+        text: 'O beco cortou caminho e te deixou perto de onde você queria estar.',
         effects: [{ kind: 'counter', id: 'resources', delta: 1 }],
       },
       {
         id: 'fio',
+        conditions: [{ kind: 'item', typeId: 'fio_vermelho', absent: true }],
         valence: 'BOON',
         weight: 1.5,
         text: 'Um fio vermelho atravessa o beco na altura do peito.',
@@ -153,14 +158,14 @@ export const EVENTS: EventDef[] = [
         weight: 1,
         luckWindow: { max: 10 },
         conditions: [{ kind: 'timeOfDay', value: 'DUSK' }],
-        text: 'Voce saiu do beco e a sua sombra ficou.',
+        text: 'Você saiu do beco e a sua sombra ficou.',
         effects: [{ kind: 'addMark', id: 'perdeu_uma_sombra' }],
       },
       {
         id: 'alguem_atras',
         valence: 'BANE',
         weight: 1.2,
-        text: 'Alguem andou atras de voce ate o fim do beco e nao saiu do outro lado.',
+        text: 'Alguém andou atrás de você até o fim do beco e não saiu do outro lado.',
         effects: [{ kind: 'attrBase', attribute: 'INSTABILITY', delta: 5 }],
       },
     ],
@@ -178,7 +183,7 @@ export const EVENTS: EventDef[] = [
         valence: 'NEUTRAL',
         weight: 3,
         commonplace: true,
-        text: 'Voce trocou o que tinha por fragmentos.',
+        text: 'Você trocou o que tinha por fragmentos.',
         effects: [{ kind: 'counter', id: 'fragments', delta: 2 }],
       },
       {
@@ -193,7 +198,7 @@ export const EVENTS: EventDef[] = [
         valence: 'BANE',
         weight: 1.2,
         luckWindow: { max: -5 },
-        text: 'O Mercado fechou a porta quando viu voce chegando.',
+        text: 'O Mercado fechou a porta quando viu você chegando.',
         effects: [
           { kind: 'addMark', id: 'recusado_pelo_mercado' },
           { kind: 'addKnowledge', id: 'mercado_fecha' },
@@ -201,9 +206,10 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'caixa',
+        conditions: [{ kind: 'item', typeId: 'caixa_dentro_de_outra_caixa', absent: true }],
         valence: 'STRANGE',
         weight: 1,
-        text: 'Alguem deixou uma caixa no balcao dizendo que era sua.',
+        text: 'Alguém deixou uma caixa no balcão dizendo que era sua.',
         effects: [{ kind: 'grantItem', typeId: 'caixa_dentro_de_outra_caixa' }],
       },
     ],
@@ -211,21 +217,22 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'tuneis',
-    name: 'Tuneis',
+    name: 'Túneis',
     regionId: REGION,
     weight: 2.5,
-    intro: 'Os tuneis embaixo da estacao continuam por mais tempo do que a cidade tem.',
+    intro: 'Os túneis embaixo da estação continuam por mais tempo do que a cidade tem.',
     outcomes: [
       {
         id: 'silencio',
         valence: 'NEUTRAL',
         weight: 2.5,
         commonplace: true,
-        text: 'La embaixo, nenhum som seu chega de volta.',
+        text: 'Lá embaixo, nenhum som seu chega de volta.',
         effects: [{ kind: 'attrBase', attribute: 'MIND', delta: 2 }],
       },
       {
         id: 'osso',
+        conditions: [{ kind: 'item', typeId: 'osso_que_nao_pertence', absent: true }],
         valence: 'BOON',
         weight: 2,
         text: 'Um osso limpo, apoiado na parede como se tivesse sido colocado ali.',
@@ -233,16 +240,17 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'sino',
+        conditions: [{ kind: 'item', typeId: 'sino_de_vidro', absent: true }],
         valence: 'BOON',
         weight: 1.5,
-        text: 'Um sino de vidro pendurado no meio do tunel, tocando sem badalo.',
+        text: 'Um sino de vidro pendurado no meio do túnel, tocando sem badalo.',
         effects: [{ kind: 'grantItem', typeId: 'sino_de_vidro' }],
       },
       {
         id: 'desaba',
         valence: 'BANE',
         weight: 1.2,
-        text: 'Parte do teto desceu junto com voce.',
+        text: 'Parte do teto desceu junto com você.',
         effects: [{ kind: 'damage', damageType: TAGS.PESADO, amount: 12 }],
       },
     ],
@@ -250,7 +258,7 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'porta_sem_predio',
-    name: 'Porta sem Predio',
+    name: 'Porta sem Prédio',
     regionId: REGION,
     weight: 1.5,
     // Nao e o improvavel positivo: e o improvavel que so existe para quem esta
@@ -261,13 +269,13 @@ export const EVENTS: EventDef[] = [
         { kind: 'attr', attribute: 'INSTABILITY', op: '>', value: 65 },
       ] },
     ],
-    intro: 'No meio do terreno vazio ha uma porta em pe, fechada, sem parede nenhuma.',
+    intro: 'No meio do terreno vazio há uma porta em pé, fechada, sem parede nenhuma.',
     outcomes: [
       {
         id: 'nao_abre',
         valence: 'NEUTRAL',
         weight: 2,
-        text: 'A porta esta trancada, e do outro lado tambem e o terreno.',
+        text: 'A porta está trancada, e do outro lado também é o terreno.',
         effects: [{ kind: 'addKnowledge', id: 'porta_que_nao_existia' }],
       },
       {
@@ -275,7 +283,7 @@ export const EVENTS: EventDef[] = [
         valence: 'STRANGE',
         weight: 2,
         luckWindow: { max: -25 },
-        text: 'Voce atravessou e saiu em uma rua parecida, com a numeracao invertida.',
+        text: 'Você atravessou e saiu em uma rua parecida, com a numeração invertida.',
         effects: [
           { kind: 'addMark', id: 'atravessou_a_porta_errada' },
           { kind: 'attrBase', attribute: 'INSTABILITY', delta: 10 },
@@ -283,6 +291,7 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'chave',
+        conditions: [{ kind: 'item', typeId: 'chave_que_nao_deve_ser_usada', absent: true }],
         valence: 'BOON',
         weight: 1.5,
         luckWindow: { min: -60 },
@@ -304,8 +313,8 @@ export const EVENTS: EventDef[] = [
         id: 'passagem',
         valence: 'BOON',
         weight: 2,
-        conditions: [{ kind: 'attr', attribute: 'MIND', op: '>', value: 50 }],
-        text: 'Entre dois muros havia uma passagem que so aparece com a neblina cheia.',
+        conditions: [{ kind: 'item', typeId: 'espelho_que_nao_reflete', absent: true }, { kind: 'attr', attribute: 'MIND', op: '>', value: 50 }],
+        text: 'Entre dois muros havia uma passagem que só aparece com a neblina cheia.',
         effects: [
           { kind: 'grantItem', typeId: 'espelho_que_nao_reflete' },
           { kind: 'attrBase', attribute: 'MIND', delta: 2 },
@@ -316,14 +325,14 @@ export const EVENTS: EventDef[] = [
         valence: 'BANE',
         weight: 2,
         commonplace: true,
-        text: 'Voce andou em circulos ate a neblina abrir.',
+        text: 'Você andou em círculos até a neblina abrir.',
         effects: [{ kind: 'attrBase', attribute: 'BODY', delta: -3 }],
       },
       {
         id: 'alguem_na_neblina',
         valence: 'STRANGE',
         weight: 1.5,
-        text: 'Uma silhueta parou na sua frente e imitou a sua respiracao.',
+        text: 'Uma silhueta parou na sua frente e imitou a sua respiração.',
         effects: [{ kind: 'addMark', id: 'foi_observado' }],
       },
     ],
@@ -331,18 +340,18 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'poco_branco',
-    name: 'Poco Branco',
+    name: 'Poço Branco',
     regionId: REGION,
     weight: 1.2,
     conditions: [{ kind: 'attr', attribute: 'ESSENCE', op: '>', value: 20 }],
-    intro: 'No patio interno ha um poco que devolve luz em vez de escuro.',
+    intro: 'No pátio interno há um poço que devolve luz em vez de escuro.',
     outcomes: [
       {
         id: 'olha',
         valence: 'NEUTRAL',
         weight: 2,
         commonplace: true,
-        text: 'Voce olhou o suficiente para nao querer olhar mais.',
+        text: 'Você olhou o suficiente para não querer olhar mais.',
         effects: [{ kind: 'addKnowledge', id: 'poco_branco_desce' }],
       },
       {
@@ -350,7 +359,7 @@ export const EVENTS: EventDef[] = [
         valence: 'BOON',
         weight: 1.5,
         conditions: [{ kind: 'attr', attribute: 'BODY', op: '>', value: 45 }],
-        text: 'Voce desceu ate onde a luz vinha e voltou.',
+        text: 'Você desceu até onde a luz vinha e voltou.',
         effects: [
           { kind: 'addMark', id: 'sobreviveu_ao_poco_branco' },
           { kind: 'offerPact', id: 'pacto_do_poco' },
@@ -360,7 +369,7 @@ export const EVENTS: EventDef[] = [
         id: 'queima',
         valence: 'BANE',
         weight: 1.5,
-        text: 'A luz do poco marcou a sua pele em circulo.',
+        text: 'A luz do poço marcou a sua pele em círculo.',
         effects: [
           { kind: 'addMark', id: 'cicatriz_solar' },
           { kind: 'damage', damageType: TAGS.CALOR, amount: 6 },
@@ -368,10 +377,11 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'fragmento',
+        conditions: [{ kind: 'item', typeId: 'fragmento_de_eclipse', absent: true }],
         valence: 'STRANGE',
         weight: 1,
         luckWindow: { min: 20 },
-        text: 'Uma sombra desprendeu da borda do poco e ficou na sua mao.',
+        text: 'Uma sombra desprendeu da borda do poço e ficou na sua mão.',
         effects: [{ kind: 'grantItem', typeId: 'fragmento_de_eclipse' }],
       },
     ],
@@ -382,21 +392,21 @@ export const EVENTS: EventDef[] = [
     name: 'Sala 19',
     regionId: REGION,
     weight: 1.5,
-    intro: 'No terceiro andar ha uma porta com o numero 19. O predio tem dois andares.',
+    intro: 'No terceiro andar há uma porta com o número 19. O prédio tem dois andares.',
     outcomes: [
       {
         id: 'silencio_responde',
         valence: 'STRANGE',
         weight: 2,
         conditions: [{ kind: 'tag', tag: TAGS.SILENCIO }],
-        text: 'Voce ficou em silencio e a sala respondeu com outro silencio, mais fundo.',
+        text: 'Você ficou em silêncio e a sala respondeu com outro silêncio, mais fundo.',
         effects: [{ kind: 'addKnowledge', id: 'sala_19_silencio' }],
       },
       {
         id: 'medo_responde',
         valence: 'BANE',
         weight: 2,
-        text: 'Voce sentiu medo antes de entrar, e a sala abriu.',
+        text: 'Você sentiu medo antes de entrar, e a sala abriu.',
         effects: [
           { kind: 'addKnowledge', id: 'sala_19_medo' },
           { kind: 'attrBase', attribute: 'INSTABILITY', delta: 6 },
@@ -404,9 +414,10 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'livro',
+        conditions: [{ kind: 'item', typeId: 'livro_sem_texto', absent: true }],
         valence: 'BOON',
         weight: 1.5,
-        text: 'Dentro havia um livro de paginas em branco, com a lombada gasta.',
+        text: 'Dentro havia um livro de páginas em branco, com a lombada gasta.',
         effects: [{ kind: 'grantItem', typeId: 'livro_sem_texto' }],
       },
     ],
@@ -424,11 +435,12 @@ export const EVENTS: EventDef[] = [
         valence: 'NEUTRAL',
         weight: 3,
         commonplace: true,
-        text: 'Voce juntou cacos uteis.',
+        text: 'Você juntou cacos úteis.',
         effects: [{ kind: 'counter', id: 'resources', delta: 2 }],
       },
       {
         id: 'pedra',
+        conditions: [{ kind: 'item', typeId: 'pedra_que_fica_mais_pesada', absent: true }],
         valence: 'BOON',
         weight: 2,
         text: 'Entre os cacos, uma pedra lisa que parecia deslocada.',
@@ -450,18 +462,18 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'transmissao_noturna',
-    name: 'Transmissao Noturna',
+    name: 'Transmissão Noturna',
     regionId: REGION,
     weight: 1.8,
     conditions: [{ kind: 'timeOfDay', value: 'NIGHT' }],
-    intro: 'A noite, os postes chiam.',
+    intro: 'À noite, os postes chiam.',
     outcomes: [
       {
         id: 'radio',
         valence: 'BOON',
         weight: 2,
         conditions: [{ kind: 'item', typeId: 'radio_perdido', absent: true }],
-        text: 'O chiado vinha de um radio deixado em cima de um carro.',
+        text: 'O chiado vinha de um rádio deixado em cima de um carro.',
         effects: [{ kind: 'grantItem', typeId: 'radio_perdido' }],
       },
       {
@@ -469,7 +481,7 @@ export const EVENTS: EventDef[] = [
         valence: 'STRANGE',
         weight: 2,
         conditions: [{ kind: 'tag', tag: TAGS.TRANSMISSAO }],
-        text: 'A voz no radio parou de chiar e chamou voce pelo nome.',
+        text: 'A voz no rádio parou de chiar e chamou você pelo nome.',
         effects: [{ kind: 'addMark', id: 'escutou_a_segunda_voz' }],
       },
       {
@@ -477,7 +489,7 @@ export const EVENTS: EventDef[] = [
         valence: 'NEUTRAL',
         weight: 2,
         commonplace: true,
-        text: 'Os postes chiaram a noite toda e nao disseram nada.',
+        text: 'Os postes chiaram a noite toda e não disseram nada.',
         effects: [],
       },
     ],
@@ -485,30 +497,32 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'o_que_ficou_para_tras',
-    name: 'O que Ficou para Tras',
+    name: 'O que Ficou para Trás',
     regionId: REGION,
     weight: 1.8,
-    intro: 'Alguem deixou coisas empilhadas em um canto, arrumadas demais para terem sido esquecidas.',
+    intro: 'Alguém deixou coisas empilhadas em um canto, arrumadas demais para terem sido esquecidas.',
     outcomes: [
       {
         id: 'mascara',
+        conditions: [{ kind: 'item', typeId: 'mascara_inacabada', absent: true }],
         valence: 'BOON',
         weight: 2,
-        text: 'Uma mascara pela metade, ainda com a marca dos dedos de quem parou de fazer.',
+        text: 'Uma máscara pela metade, ainda com a marca dos dedos de quem parou de fazer.',
         effects: [{ kind: 'grantItem', typeId: 'mascara_inacabada' }],
       },
       {
         id: 'frasco',
+        conditions: [{ kind: 'item', typeId: 'frasco_de_chuva_antiga', absent: true }],
         valence: 'BOON',
         weight: 2,
-        text: 'Um frasco lacrado com agua velha dentro.',
+        text: 'Um frasco lacrado com água velha dentro.',
         effects: [{ kind: 'grantItem', typeId: 'frasco_de_chuva_antiga' }],
       },
       {
         id: 'olho',
         valence: 'STRANGE',
         weight: 1.2,
-        conditions: [{ kind: 'attr', attribute: 'ESSENCE', op: '>', value: 30 }],
+        conditions: [{ kind: 'item', typeId: 'olho_fechado', absent: true }, { kind: 'attr', attribute: 'ESSENCE', op: '>', value: 30 }],
         text: 'Embrulhado em pano, um olho fechado, morno.',
         effects: [{ kind: 'grantItem', typeId: 'olho_fechado' }],
       },
@@ -517,7 +531,7 @@ export const EVENTS: EventDef[] = [
         valence: 'BANE',
         weight: 1.5,
         commonplace: true,
-        text: 'A pilha desmoronou e voce nao achou nada inteiro.',
+        text: 'A pilha desmoronou e você não achou nada inteiro.',
         effects: [{ kind: 'counter', id: 'resources', delta: -1 }],
       },
     ],
@@ -529,21 +543,21 @@ export const EVENTS: EventDef[] = [
     regionId: REGION,
     weight: 2,
     conditions: [{ kind: 'weather', value: 'LONG_NIGHT' }],
-    intro: 'A noite passou do horario e continuou.',
+    intro: 'A noite passou do horário e continuou.',
     outcomes: [
       {
         id: 'aguenta',
         valence: 'BOON',
         weight: 2,
         conditions: [{ kind: 'attr', attribute: 'BODY', op: '>', value: 35 }],
-        text: 'Voce ficou acordado ate a luz voltar.',
+        text: 'Você ficou acordado até a luz voltar.',
         effects: [{ kind: 'addMark', id: 'sobreviveu_a_noite_longa' }],
       },
       {
         id: 'muda',
         valence: 'STRANGE',
         weight: 2,
-        text: 'Alguma coisa sua mudou de estado durante a noite e nao voltou.',
+        text: 'Alguma coisa sua mudou de estado durante a noite e não voltou.',
         effects: [
           { kind: 'attrBase', attribute: 'INSTABILITY', delta: 8 },
           { kind: 'addKnowledge', id: 'noite_longa_dura' },
@@ -562,32 +576,33 @@ export const EVENTS: EventDef[] = [
 
   {
     id: 'alguem_passou',
-    name: 'Alguem Passou por Aqui',
+    name: 'Alguém Passou por Aqui',
     regionId: REGION,
     weight: 1.5,
-    intro: 'Ha marcas recentes de outra pessoa: pegadas, um bilhete, um objeto deixado de proposito.',
+    intro: 'Há marcas recentes de outra pessoa: pegadas, um bilhete, um objeto deixado de propósito.',
     outcomes: [
       {
         id: 'bilhete',
         valence: 'NEUTRAL',
         weight: 2,
         commonplace: true,
-        text: 'Um bilhete com uma frase que so faz sentido para quem escreveu.',
+        text: 'Um bilhete com uma frase que só faz sentido para quem escreveu.',
         effects: [{ kind: 'addKnowledge', id: 'eclipse_partilhado', certainty: 'RUMOR' }],
       },
       {
         id: 'coracao',
+        conditions: [{ kind: 'item', typeId: 'coracao_de_pedra', absent: true }],
         valence: 'BOON',
         weight: 1.5,
-        text: 'Deixaram um coracao de pedra em cima de um muro, ainda quente.',
+        text: 'Deixaram um coração de pedra em cima de um muro, ainda quente.',
         effects: [{ kind: 'grantItem', typeId: 'coracao_de_pedra' }],
       },
       {
         id: 'parasita',
         valence: 'STRANGE',
         weight: 1.2,
-        conditions: [{ kind: 'attr', attribute: 'INSTABILITY', op: '>', value: 30 }],
-        text: 'Uma coisa fina e espelhada desgrudou da parede e grudou em voce.',
+        conditions: [{ kind: 'item', typeId: 'parasita_espelhado', absent: true }, { kind: 'attr', attribute: 'INSTABILITY', op: '>', value: 30 }],
+        text: 'Uma coisa fina e espelhada desgrudou da parede e grudou em você.',
         effects: [
           { kind: 'grantItem', typeId: 'parasita_espelhado' },
           { kind: 'addMark', id: 'carregou_algo_vivo' },
@@ -595,6 +610,7 @@ export const EVENTS: EventDef[] = [
       },
       {
         id: 'semente',
+        conditions: [{ kind: 'item', typeId: 'semente_silenciosa', absent: true }],
         valence: 'BOON',
         weight: 1.5,
         text: 'Uma semente escura, embrulhada em papel, sem barulho nenhum.',

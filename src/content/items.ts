@@ -22,7 +22,7 @@ export const ITEMS: ItemType[] = [
   {
     id: 'chave_sem_porta',
     name: 'Chave sem Porta',
-    description: 'Uma chave que nao abre nada que voce ja tenha visto.',
+    description: 'Uma chave que não abre nada que você já tenha visto.',
     tags: [TAGS.CHAVE, TAGS.METAL],
     initialState: 'inteira',
     states: [
@@ -31,7 +31,7 @@ export const ITEMS: ItemType[] = [
         name: 'Chave sem Porta',
         description: 'Pesa mais do que uma chave deveria pesar.',
         tags: [TAGS.CHAVE],
-        grants: [{ attribute: 'MIND', value: 3, note: 'voce procura fechaduras o tempo todo' }],
+        grants: [{ attribute: 'MIND', value: 3, note: 'você procura fechaduras o tempo todo' }],
         transitions: [
           {
             to: 'com_porta',
@@ -51,11 +51,11 @@ export const ITEMS: ItemType[] = [
       {
         id: 'com_porta',
         name: 'Chave com Porta',
-        description: 'Agora ela sabe onde fica a porta. Voce ainda nao.',
+        description: 'Agora ela sabe onde fica a porta. Você ainda não.',
         tags: [TAGS.CHAVE, TAGS.PORTA, TAGS.ABERTURA],
         grants: [
           { attribute: 'ESSENCE', value: 8, note: 'ela puxa para algum lugar' },
-          { attribute: 'INSTABILITY', value: 4, note: 'a porta e mais perto do que parece' },
+          { attribute: 'INSTABILITY', value: 4, note: 'a porta é mais perto do que parece' },
         ],
       },
       {
@@ -63,7 +63,7 @@ export const ITEMS: ItemType[] = [
         name: 'Chave Gasta',
         description: 'Uma chave que desistiu.',
         tags: [TAGS.METAL],
-        grants: [{ attribute: 'LUCK', value: -3, note: 'ela nao tenta mais' }],
+        grants: [{ attribute: 'LUCK', value: -3, note: 'ela não tenta mais' }],
       },
     ],
   },
@@ -71,14 +71,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'lanterna_vazia',
     name: 'Lanterna Vazia',
-    description: 'Sem pilha, sem lampada, e ainda assim voce a carrega.',
+    description: 'Sem pilha, sem lâmpada, e ainda assim você a carrega.',
     tags: [TAGS.LUZ, TAGS.METAL, TAGS.VAZIO],
     initialState: 'vazia',
     states: [
       {
         id: 'vazia',
         name: 'Lanterna Vazia',
-        description: 'Nao acende. Voce aponta mesmo assim.',
+        description: 'Não acende. Você aponta mesmo assim.',
         tags: [TAGS.VAZIO],
         transitions: [
           {
@@ -97,16 +97,16 @@ export const ITEMS: ItemType[] = [
             to: 'perdida',
             on: ['ABANDONED'],
             conditions: [{ kind: 'itemCounter', counter: 'daysAbandoned', op: '>=', value: 4 }],
-            narrative: 'Ficou no chao tempo suficiente para pertencer ao lugar.',
+            narrative: 'Ficou no chão tempo suficiente para pertencer ao lugar.',
           },
         ],
       },
       {
         id: 'gasta',
         name: 'Lanterna Gasta',
-        description: 'O metal esquentou de um jeito que metal nao esquenta.',
+        description: 'O metal esquentou de um jeito que metal não esquenta.',
         tags: [TAGS.CALOR, TAGS.METAL],
-        grants: [{ attribute: 'BODY', value: -2, note: 'queima devagar a mao' }],
+        grants: [{ attribute: 'BODY', value: -2, note: 'queima devagar a mão' }],
         transitions: [
           {
             to: 'desperta',
@@ -123,24 +123,24 @@ export const ITEMS: ItemType[] = [
         description: 'Perto dela, os sons chegam com atraso.',
         tags: [TAGS.SILENCIO, TAGS.VAZIO],
         grants: [
-          { attribute: 'MIND', value: 6, note: 'menos ruido para pensar' },
+          { attribute: 'MIND', value: 6, note: 'menos ruído para pensar' },
           { attribute: 'LUCK', value: -5, note: 'certas coisas deixam de acontecer' },
         ],
       },
       {
         id: 'desperta',
         name: 'Lanterna Desperta',
-        description: 'Ela ilumina antes de voce decidir para onde olhar.',
+        description: 'Ela ilumina antes de você decidir para onde olhar.',
         tags: [TAGS.LUZ, TAGS.VIVO],
         grants: [
           { attribute: 'ESSENCE', value: 10, note: 'ela quer mostrar coisas' },
-          { attribute: 'INSTABILITY', value: 5, note: 'nem sempre concorda com voce' },
+          { attribute: 'INSTABILITY', value: 5, note: 'nem sempre concorda com você' },
         ],
       },
       {
         id: 'perdida',
         name: 'Lanterna Perdida',
-        description: 'Voltou diferente. Voce nao lembra de tela largado com essa marca.',
+        description: 'Voltou diferente. Você não lembra de tê-la largado com essa marca.',
         tags: [TAGS.ABANDONADO, TAGS.DESCONHECIDO],
         grants: [{ attribute: 'INSTABILITY', value: 7, note: 'ela esteve em outro lugar' }],
       },
@@ -149,15 +149,15 @@ export const ITEMS: ItemType[] = [
 
   {
     id: 'coracao_de_pedra',
-    name: 'Coracao de Pedra',
+    name: 'Coração de Pedra',
     description: 'Do tamanho de um punho, quente, e bate uma vez por dia.',
     tags: [TAGS.INTERNO, TAGS.MINERAL, TAGS.VIVO, TAGS.PESADO],
     initialState: 'frio',
     states: [
       {
         id: 'frio',
-        name: 'Coracao de Pedra',
-        description: 'Bate devagar quando ninguem esta olhando.',
+        name: 'Coração de Pedra',
+        description: 'Bate devagar quando ninguém está olhando.',
         tags: [TAGS.MINERAL, TAGS.VIVO, TAGS.INTERNO],
         grants: [{ attribute: 'BODY', value: 6, note: 'algo firme no bolso' }],
         transitions: [
@@ -165,7 +165,7 @@ export const ITEMS: ItemType[] = [
             to: 'batendo',
             on: ['TICK', 'PHENOMENON'],
             conditions: [{ kind: 'attr', attribute: 'ESSENCE', op: '>', value: 40 }],
-            narrative: 'O coracao passou a bater junto com o seu.',
+            narrative: 'O coração passou a bater junto com o seu.',
           },
           {
             to: 'rachado',
@@ -177,22 +177,22 @@ export const ITEMS: ItemType[] = [
       },
       {
         id: 'batendo',
-        name: 'Coracao Batendo',
-        description: 'Nao da mais para fingir que e so uma pedra.',
+        name: 'Coração Batendo',
+        description: 'Não dá mais para fingir que é só uma pedra.',
         tags: [TAGS.MINERAL, TAGS.VIVO, TAGS.INTERNO, TAGS.ORGANICO],
         grants: [
-          { attribute: 'BODY', value: 12, note: 'bate por voce quando o seu falha' },
+          { attribute: 'BODY', value: 12, note: 'bate por você quando o seu falha' },
           { attribute: 'ESSENCE', value: 6, note: 'alguma coisa escuta esse ritmo' },
         ],
       },
       {
         id: 'rachado',
-        name: 'Coracao Rachado',
-        description: 'Dentro da rachadura ha espaco demais.',
+        name: 'Coração Rachado',
+        description: 'Dentro da rachadura há espaço demais.',
         tags: [TAGS.MINERAL, TAGS.VAZIO, TAGS.INTERNO],
         grants: [
           { attribute: 'BODY', value: 3, note: 'ainda serve de peso' },
-          { attribute: 'INSTABILITY', value: 8, note: 'a rachadura nao fecha' },
+          { attribute: 'INSTABILITY', value: 8, note: 'a rachadura não fecha' },
         ],
       },
     ],
@@ -228,11 +228,11 @@ export const ITEMS: ItemType[] = [
       {
         id: 'acordado',
         name: 'Parasita Acordado',
-        description: 'Ele reflete o que voce vai fazer antes de voce fazer.',
+        description: 'Ele reflete o que você vai fazer antes de você fazer.',
         tags: [TAGS.PARASITA, TAGS.REFLEXO, TAGS.VIVO, TAGS.INTERNO],
         grants: [
           { attribute: 'MIND', value: 10, note: 'ele mostra antes' },
-          { attribute: 'BODY', value: -5, note: 'ele come do que e seu' },
+          { attribute: 'BODY', value: -5, note: 'ele come do que é seu' },
         ],
       },
       {
@@ -240,7 +240,7 @@ export const ITEMS: ItemType[] = [
         name: 'Parasita Desprendido',
         description: 'Solto, ele parece menor. E parece esperar.',
         tags: [TAGS.PARASITA, TAGS.REFLEXO, TAGS.VIVO, TAGS.VIAJANTE],
-        grants: [{ attribute: 'INSTABILITY', value: 4, note: 'ele ainda conhece voce' }],
+        grants: [{ attribute: 'INSTABILITY', value: 4, note: 'ele ainda conhece você' }],
       },
     ],
   },
@@ -248,7 +248,7 @@ export const ITEMS: ItemType[] = [
   {
     id: 'moeda_de_dois_destinos',
     name: 'Moeda de Dois Destinos',
-    description: 'Uma face gasta, uma face nova. Nenhuma das duas e a que voce lembra.',
+    description: 'Uma face gasta, uma face nova. Nenhuma das duas é a que você lembra.',
     tags: [TAGS.MOEDA, TAGS.METAL],
     initialState: 'nova',
     states: [
@@ -257,26 +257,26 @@ export const ITEMS: ItemType[] = [
         name: 'Moeda de Dois Destinos',
         description: 'Recusa ser gasta. Volta para o bolso.',
         tags: [TAGS.MOEDA],
-        grants: [{ attribute: 'LUCK', value: 6, note: 'ela escolhe por voce' }],
+        grants: [{ attribute: 'LUCK', value: 6, note: 'ela escolhe por você' }],
         transitions: [
           {
             to: 'virada',
             on: ['USE'],
             conditions: [{ kind: 'itemCounter', counter: 'uses', op: '>=', value: 3 }],
-            narrative: 'A moeda parou virada na face que voce nao queria.',
+            narrative: 'A moeda parou virada na face que você não queria.',
             effects: [{ kind: 'addKnowledge', id: 'moeda_recusa' }],
           },
           {
             to: 'gasta_no_mercado',
             on: ['ENCOUNTER'],
-            narrative: 'Passou de mao em mao e aceitou ser uma moeda comum.',
+            narrative: 'Passou de mão em mão e aceitou ser uma moeda comum.',
           },
         ],
       },
       {
         id: 'virada',
         name: 'Moeda Virada',
-        description: 'Ela decidiu alguma coisa sobre voce.',
+        description: 'Ela decidiu alguma coisa sobre você.',
         tags: [TAGS.MOEDA, TAGS.DESCONHECIDO],
         grants: [
           { attribute: 'LUCK', value: -10, note: 'a outra face ficou para baixo' },
@@ -286,46 +286,46 @@ export const ITEMS: ItemType[] = [
       {
         id: 'gasta_no_mercado',
         name: 'Moeda Comum',
-        description: 'Agora e so uma moeda. E isso e uma perda.',
+        description: 'Agora é só uma moeda. E isso é uma perda.',
         tags: [TAGS.MOEDA, TAGS.METAL, TAGS.TROCADO],
-        grants: [{ attribute: 'LUCK', value: 2, note: 'ainda da sorte, mas pouca' }],
+        grants: [{ attribute: 'LUCK', value: 2, note: 'ainda dá sorte, mas pouca' }],
       },
     ],
   },
 
   {
     id: 'relogio_sem_ponteiros',
-    name: 'Relogio sem Ponteiros',
-    description: 'Funciona. Da para ouvir. Nao da para ler.',
+    name: 'Relógio sem Ponteiros',
+    description: 'Funciona. Dá para ouvir. Não dá para ler.',
     tags: [TAGS.TEMPO, TAGS.METAL],
     initialState: 'andando',
     states: [
       {
         id: 'andando',
-        name: 'Relogio sem Ponteiros',
+        name: 'Relógio sem Ponteiros',
         description: 'O tique continua, e adianta um pouco a cada dia.',
         tags: [TAGS.TEMPO],
-        grants: [{ attribute: 'MIND', value: 5, note: 'voce sabe a hora sem saber como' }],
+        grants: [{ attribute: 'MIND', value: 5, note: 'você sabe a hora sem saber como' }],
         transitions: [
           {
             to: 'parado',
             on: ['TICK', 'PHENOMENON'],
             conditions: [{ kind: 'weather', value: 'LONG_NIGHT' }],
-            narrative: 'O relogio parou durante a Noite Longa.',
+            narrative: 'O relógio parou durante a Noite Longa.',
             effects: [{ kind: 'addKnowledge', id: 'noite_longa_dura' }],
           },
           {
             to: 'adiantado',
             on: ['USE', 'TICK'],
             conditions: [{ kind: 'attr', attribute: 'INSTABILITY', op: '>', value: 55 }],
-            narrative: 'O relogio passou a bater antes do segundo acontecer.',
+            narrative: 'O relógio passou a bater antes do segundo acontecer.',
           },
         ],
       },
       {
         id: 'parado',
-        name: 'Relogio Parado',
-        description: 'Parou em uma hora que nao existe.',
+        name: 'Relógio Parado',
+        description: 'Parou em uma hora que não existe.',
         tags: [TAGS.TEMPO, TAGS.SILENCIO],
         grants: [
           { attribute: 'INSTABILITY', value: -6, note: 'perto dele as coisas se comportam' },
@@ -334,8 +334,8 @@ export const ITEMS: ItemType[] = [
       },
       {
         id: 'adiantado',
-        name: 'Relogio Adiantado',
-        description: 'Ele bate antes. Voce comecou a reagir antes tambem.',
+        name: 'Relógio Adiantado',
+        description: 'Ele bate antes. Você começou a reagir antes também.',
         tags: [TAGS.TEMPO, TAGS.DESCONHECIDO],
         grants: [
           { attribute: 'MIND', value: 10, note: 'meio segundo de vantagem' },
@@ -347,49 +347,49 @@ export const ITEMS: ItemType[] = [
 
   {
     id: 'mascara_inacabada',
-    name: 'Mascara Inacabada',
+    name: 'Máscara Inacabada',
     description: 'Falta a metade de baixo do rosto.',
     tags: [TAGS.DESCONHECIDO, TAGS.MEMORIA],
     initialState: 'inacabada',
     states: [
       {
         id: 'inacabada',
-        name: 'Mascara Inacabada',
-        description: 'Quem comecou a fazer parou no meio, e parou por um motivo.',
+        name: 'Máscara Inacabada',
+        description: 'Quem começou a fazer parou no meio, e parou por um motivo.',
         tags: [TAGS.DESCONHECIDO],
         transitions: [
           {
             to: 'de_alguem',
             on: ['ENCOUNTER'],
-            narrative: 'A mascara terminou de se formar com o rosto de outra pessoa.',
+            narrative: 'A máscara terminou de se formar com o rosto de outra pessoa.',
             effects: [{ kind: 'addMark', id: 'foi_observado' }],
           },
           {
             to: 'sua',
             on: ['TICK', 'USE'],
             conditions: [{ kind: 'itemCounter', counter: 'daysInState', op: '>=', value: 8 }],
-            narrative: 'A mascara terminou de se formar com o seu rosto.',
+            narrative: 'A máscara terminou de se formar com o seu rosto.',
           },
         ],
       },
       {
         id: 'de_alguem',
-        name: 'Mascara de Alguem',
-        description: 'E o rosto de uma pessoa que voce encontrou uma vez.',
+        name: 'Máscara de Alguém',
+        description: 'É o rosto de uma pessoa que você encontrou uma vez.',
         tags: [TAGS.MEMORIA, TAGS.VIAJANTE],
         grants: [
-          { attribute: 'ESSENCE', value: 8, note: 'nao e o seu rosto' },
-          { attribute: 'MIND', value: 4, note: 'voce lembra dela bem demais' },
+          { attribute: 'ESSENCE', value: 8, note: 'não é o seu rosto' },
+          { attribute: 'MIND', value: 4, note: 'você lembra dela bem demais' },
         ],
       },
       {
         id: 'sua',
-        name: 'Mascara Sua',
-        description: 'E o seu rosto, com uma diferenca que voce nao consegue apontar.',
+        name: 'Máscara Sua',
+        description: 'É o seu rosto, com uma diferença que você não consegue apontar.',
         tags: [TAGS.MEMORIA, TAGS.REFLEXO],
         grants: [
-          { attribute: 'INSTABILITY', value: 10, note: 'ha dois de voce agora' },
-          { attribute: 'ESSENCE', value: 6, note: 'a copia serve de escudo' },
+          { attribute: 'INSTABILITY', value: 10, note: 'há dois de você agora' },
+          { attribute: 'ESSENCE', value: 6, note: 'a cópia serve de escudo' },
         ],
       },
     ],
@@ -398,14 +398,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'semente_silenciosa',
     name: 'Semente Silenciosa',
-    description: 'Nao faz barulho nenhum, nem quando cai.',
+    description: 'Não faz barulho nenhum, nem quando cai.',
     tags: [TAGS.ORGANICO, TAGS.SILENCIO, TAGS.VIVO],
     initialState: 'fechada',
     states: [
       {
         id: 'fechada',
         name: 'Semente Silenciosa',
-        description: 'Esta esperando alguma coisa que nao e agua.',
+        description: 'Está esperando alguma coisa que não é água.',
         tags: [TAGS.ORGANICO, TAGS.SILENCIO],
         transitions: [
           {
@@ -428,39 +428,39 @@ export const ITEMS: ItemType[] = [
       {
         id: 'germinando',
         name: 'Semente Aberta',
-        description: 'Ha algo verde saindo dela, e o verde nao e verde.',
+        description: 'Há algo verde saindo dela, e o verde não é verde.',
         tags: [TAGS.ORGANICO, TAGS.VIVO, TAGS.INTERNO],
-        grants: [{ attribute: 'ESSENCE', value: 10, note: 'esta crescendo' }],
+        grants: [{ attribute: 'ESSENCE', value: 10, note: 'está crescendo' }],
       },
       {
         id: 'seca',
         name: 'Semente Seca',
         description: 'Serve para triturar e nada mais.',
         tags: [TAGS.ORGANICO, TAGS.VAZIO],
-        grants: [{ attribute: 'MIND', value: 3, note: 'o po acalma' }],
+        grants: [{ attribute: 'MIND', value: 3, note: 'o pó acalma' }],
       },
     ],
   },
 
   {
     id: 'espelho_que_nao_reflete',
-    name: 'Espelho Que Nao Reflete',
-    description: 'Mostra a sala. Nao mostra voce.',
+    name: 'Espelho Que Não Reflete',
+    description: 'Mostra a sala. Não mostra você.',
     tags: [TAGS.REFLEXO, TAGS.VIDRO],
     initialState: 'vazio',
     states: [
       {
         id: 'vazio',
-        name: 'Espelho Que Nao Reflete',
-        description: 'A sala esta ali dentro, sem ninguem nela.',
+        name: 'Espelho Que Não Reflete',
+        description: 'A sala está ali dentro, sem ninguém nela.',
         tags: [TAGS.REFLEXO, TAGS.VIDRO, TAGS.VAZIO],
-        grants: [{ attribute: 'INSTABILITY', value: 5, note: 'voce nao esta la' }],
+        grants: [{ attribute: 'INSTABILITY', value: 5, note: 'você não está lá' }],
         transitions: [
           {
             to: 'ocupado',
             on: ['USE', 'PHENOMENON'],
             conditions: [{ kind: 'attr', attribute: 'ESSENCE', op: '>', value: 50 }],
-            narrative: 'Alguem apareceu no espelho, e nao era voce.',
+            narrative: 'Alguém apareceu no espelho, e não era você.',
             effects: [{ kind: 'addMark', id: 'foi_observado' }],
           },
           {
@@ -474,7 +474,7 @@ export const ITEMS: ItemType[] = [
       {
         id: 'ocupado',
         name: 'Espelho Ocupado',
-        description: 'Tem alguem la dentro e ele repete os seus gestos com atraso.',
+        description: 'Tem alguém lá dentro e ele repete os seus gestos com atraso.',
         tags: [TAGS.REFLEXO, TAGS.VIDRO, TAGS.VIVO],
         grants: [
           { attribute: 'ESSENCE', value: 12, note: 'ele acompanha' },
@@ -484,9 +484,9 @@ export const ITEMS: ItemType[] = [
       {
         id: 'trincado',
         name: 'Espelho Trincado',
-        description: 'Agora reflete voce, mas em pedacos.',
+        description: 'Agora reflete você, mas em pedaços.',
         tags: [TAGS.REFLEXO, TAGS.VIDRO, TAGS.MEMORIA],
-        grants: [{ attribute: 'MIND', value: -4, note: 'a imagem nao fecha' }],
+        grants: [{ attribute: 'MIND', value: -4, note: 'a imagem não fecha' }],
       },
     ],
   },
@@ -494,14 +494,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'caixa_dentro_de_outra_caixa',
     name: 'Caixa Dentro de Outra Caixa',
-    description: 'Voce ja abriu tres vezes. Sempre ha mais uma.',
+    description: 'Você já abriu três vezes. Sempre há mais uma.',
     tags: [TAGS.ABERTURA, TAGS.DESCONHECIDO],
     initialState: 'fechada',
     states: [
       {
         id: 'fechada',
         name: 'Caixa Dentro de Outra Caixa',
-        description: 'Cada camada e um pouco menor e um pouco mais antiga.',
+        description: 'Cada camada é um pouco menor e um pouco mais antiga.',
         tags: [TAGS.ABERTURA],
         transitions: [
           {
@@ -511,7 +511,7 @@ export const ITEMS: ItemType[] = [
               { kind: 'itemCounter', counter: 'uses', op: '>=', value: 7 },
               { kind: 'attr', attribute: 'MIND', op: '>', value: 55 },
             ],
-            narrative: 'Voce chegou a ultima caixa. Ela abre para fora.',
+            narrative: 'Você chegou à última caixa. Ela abre para fora.',
             effects: [{ kind: 'addMutation', id: 'memoria_fragmentada' }],
           },
           {
@@ -524,15 +524,15 @@ export const ITEMS: ItemType[] = [
       },
       {
         id: 'ultima',
-        name: 'Ultima Caixa',
-        description: 'Esta vazia, e a sua mao cabe do outro lado.',
+        name: 'Última Caixa',
+        description: 'Está vazia, e a sua mão cabe do outro lado.',
         tags: [TAGS.ABERTURA, TAGS.VAZIO, TAGS.PORTA],
         grants: [{ attribute: 'ESSENCE', value: 14, note: 'ela abre para fora' }],
       },
       {
         id: 'lacrada',
         name: 'Caixa Lacrada',
-        description: 'Nao abre mais. Continua pesando o mesmo.',
+        description: 'Não abre mais. Continua pesando o mesmo.',
         tags: [TAGS.PESADO, TAGS.SILENCIO],
         grants: [{ attribute: 'INSTABILITY', value: -8, note: 'algo ficou guardado' }],
       },
@@ -542,14 +542,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'sino_de_vidro',
     name: 'Sino de Vidro',
-    description: 'Toca sem badalo, baixinho, quando alguem se aproxima.',
+    description: 'Toca sem badalo, baixinho, quando alguém se aproxima.',
     tags: [TAGS.VIDRO, TAGS.SOM],
     initialState: 'intacto',
     states: [
       {
         id: 'intacto',
         name: 'Sino de Vidro',
-        description: 'O som avisa antes de voce ver.',
+        description: 'O som avisa antes de você ver.',
         tags: [TAGS.VIDRO, TAGS.SOM],
         grants: [{ attribute: 'MIND', value: 6, note: 'ele avisa' }],
         transitions: [
@@ -557,13 +557,13 @@ export const ITEMS: ItemType[] = [
             to: 'quebrado',
             on: ['USE', 'PHENOMENON'],
             conditions: [{ kind: 'attr', attribute: 'BODY', op: '>', value: 70 }],
-            narrative: 'O sino quebrou na sua mao e o som ficou.',
+            narrative: 'O sino quebrou na sua mão e o som ficou.',
           },
           {
             to: 'mudo',
             on: ['TICK'],
             conditions: [{ kind: 'tag', tag: TAGS.SILENCIO }],
-            narrative: 'O sino parou de tocar perto do que nao faz barulho.',
+            narrative: 'O sino parou de tocar perto do que não faz barulho.',
           },
         ],
       },
@@ -573,30 +573,30 @@ export const ITEMS: ItemType[] = [
         description: 'Os cacos continuam tocando, um de cada vez.',
         tags: [TAGS.VIDRO, TAGS.SOM, TAGS.MEMORIA],
         grants: [
-          { attribute: 'MIND', value: 10, note: 'agora sao varios avisos' },
-          { attribute: 'INSTABILITY', value: 6, note: 'nem todo aviso e de agora' },
+          { attribute: 'MIND', value: 10, note: 'agora são vários avisos' },
+          { attribute: 'INSTABILITY', value: 6, note: 'nem todo aviso é de agora' },
         ],
       },
       {
         id: 'mudo',
         name: 'Sino Mudo',
-        description: 'Vidro pesado, sem funcao aparente.',
+        description: 'Vidro pesado, sem função aparente.',
         tags: [TAGS.VIDRO, TAGS.SILENCIO],
-        grants: [{ attribute: 'LUCK', value: -4, note: 'voce deixou de ser avisado' }],
+        grants: [{ attribute: 'LUCK', value: -4, note: 'você deixou de ser avisado' }],
       },
     ],
   },
 
   {
     id: 'osso_que_nao_pertence',
-    name: 'Osso que Nao Pertence',
-    description: 'E humano, e nao encaixa em nenhum lugar de um humano.',
+    name: 'Osso que Não Pertence',
+    description: 'É humano, e não encaixa em nenhum lugar de um humano.',
     tags: [TAGS.OSSO, TAGS.DESCONHECIDO, TAGS.INTERNO],
     initialState: 'limpo',
     states: [
       {
         id: 'limpo',
-        name: 'Osso que Nao Pertence',
+        name: 'Osso que Não Pertence',
         description: 'Leve demais para o tamanho.',
         tags: [TAGS.OSSO, TAGS.DESCONHECIDO],
         grants: [{ attribute: 'BODY', value: 4, note: 'serve de apoio' }],
@@ -608,28 +608,28 @@ export const ITEMS: ItemType[] = [
               { kind: 'attr', attribute: 'BODY', op: '>', value: 60 },
               { kind: 'attr', attribute: 'INSTABILITY', op: '>', value: 40 },
             ],
-            narrative: 'O osso encontrou onde encaixar. Em voce.',
+            narrative: 'O osso encontrou onde encaixar. Em você.',
             effects: [{ kind: 'addMutation', id: 'braco_desconhecido' }],
           },
           {
             to: 'marcado',
             on: ['ABANDONED', 'TICK'],
             conditions: [{ kind: 'itemCounter', counter: 'daysAbandoned', op: '>=', value: 5 }],
-            narrative: 'Apareceram marcas de dentes no osso. Nao sao de animal.',
+            narrative: 'Apareceram marcas de dentes no osso. Não são de animal.',
           },
         ],
       },
       {
         id: 'encaixado',
         name: 'Osso Encaixado',
-        description: 'Nao da mais para separar do que e seu.',
+        description: 'Não dá mais para separar do que é seu.',
         tags: [TAGS.OSSO, TAGS.INTERNO, TAGS.CORPO],
         grants: [{ attribute: 'BODY', value: 12, note: 'faz parte agora' }],
       },
       {
         id: 'marcado',
         name: 'Osso Marcado',
-        description: 'Alguma coisa passou por ele enquanto estava no chao.',
+        description: 'Alguma coisa passou por ele enquanto estava no chão.',
         tags: [TAGS.OSSO, TAGS.MEMORIA, TAGS.ABANDONADO],
         grants: [{ attribute: 'ESSENCE', value: 7, note: 'ele foi visitado' }],
       },
@@ -639,39 +639,39 @@ export const ITEMS: ItemType[] = [
   {
     id: 'frasco_de_chuva_antiga',
     name: 'Frasco de Chuva Antiga',
-    description: 'A agua dentro caiu ha muito tempo, em outro lugar.',
+    description: 'A água dentro caiu há muito tempo, em outro lugar.',
     tags: [TAGS.AGUA, TAGS.VIDRO, TAGS.MEMORIA],
     initialState: 'lacrado',
     states: [
       {
         id: 'lacrado',
         name: 'Frasco de Chuva Antiga',
-        description: 'A agua se move quando esta parada.',
+        description: 'A água se move quando está parada.',
         tags: [TAGS.AGUA, TAGS.VIDRO],
         transitions: [
           {
             to: 'aberto',
             on: ['USE', 'PHENOMENON'],
             conditions: [{ kind: 'weather', value: 'RAIN' }],
-            narrative: 'Voce abriu o frasco na chuva e as duas aguas se reconheceram.',
+            narrative: 'Você abriu o frasco na chuva e as duas águas se reconheceram.',
             effects: [{ kind: 'addKnowledge', id: 'itens_esquecidos' }],
           },
           {
             to: 'vazio',
             on: ['TICK'],
             conditions: [{ kind: 'itemCounter', counter: 'daysInState', op: '>=', value: 12 }],
-            narrative: 'A agua evaporou sem que o frasco fosse aberto.',
+            narrative: 'A água evaporou sem que o frasco fosse aberto.',
           },
         ],
       },
       {
         id: 'aberto',
         name: 'Frasco Aberto',
-        description: 'Cheira a um dia que voce nao viveu.',
+        description: 'Cheira a um dia que você não viveu.',
         tags: [TAGS.AGUA, TAGS.MEMORIA, TAGS.VAZIO],
         grants: [
-          { attribute: 'MIND', value: 8, note: 'lembra de um lugar que nao e seu' },
-          { attribute: 'INSTABILITY', value: 5, note: 'a lembranca nao e sua' },
+          { attribute: 'MIND', value: 8, note: 'lembra de um lugar que não é seu' },
+          { attribute: 'INSTABILITY', value: 5, note: 'a lembrança não é sua' },
         ],
       },
       {
@@ -694,7 +694,7 @@ export const ITEMS: ItemType[] = [
       {
         id: 'solto',
         name: 'Fio Vermelho',
-        description: 'Uma das pontas some quando voce olha para a outra.',
+        description: 'Uma das pontas some quando você olha para a outra.',
         tags: [TAGS.TECIDO],
         transitions: [
           {
@@ -714,19 +714,19 @@ export const ITEMS: ItemType[] = [
       {
         id: 'amarrado',
         name: 'Fio Amarrado',
-        description: 'Puxa de leve na direcao de alguem.',
+        description: 'Puxa de leve na direção de alguém.',
         tags: [TAGS.TECIDO, TAGS.VIAJANTE, TAGS.MEMORIA],
         grants: [
-          { attribute: 'LUCK', value: 8, note: 'alguem esta do outro lado' },
-          { attribute: 'ESSENCE', value: 4, note: 'a ligacao existe mesmo longe' },
+          { attribute: 'LUCK', value: 8, note: 'alguém está do outro lado' },
+          { attribute: 'ESSENCE', value: 4, note: 'a ligação existe mesmo longe' },
         ],
       },
       {
         id: 'cortado',
         name: 'Fio Cortado',
-        description: 'As duas pontas ficaram com voce. Isso e pior.',
+        description: 'As duas pontas ficaram com você. Isso é pior.',
         tags: [TAGS.TECIDO, TAGS.VAZIO],
-        grants: [{ attribute: 'LUCK', value: -12, note: 'nao ha mais ninguem do outro lado' }],
+        grants: [{ attribute: 'LUCK', value: -12, note: 'não há mais ninguém do outro lado' }],
       },
     ],
   },
@@ -734,14 +734,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'pedra_que_fica_mais_pesada',
     name: 'Pedra que Fica Mais Pesada',
-    description: 'Todo dia pesa um pouco mais. Voce continua carregando.',
+    description: 'Todo dia pesa um pouco mais. Você continua carregando.',
     tags: [TAGS.MINERAL, TAGS.PESADO],
     initialState: 'leve',
     states: [
       {
         id: 'leve',
         name: 'Pedra que Fica Mais Pesada',
-        description: 'Por enquanto cabe na mao.',
+        description: 'Por enquanto cabe na mão.',
         tags: [TAGS.MINERAL, TAGS.PESADO],
         grants: [{ attribute: 'BODY', value: 5, note: 'carregar treina' }],
         transitions: [
@@ -749,7 +749,7 @@ export const ITEMS: ItemType[] = [
             to: 'pesada',
             on: ['TICK'],
             conditions: [{ kind: 'itemCounter', counter: 'daysInState', op: '>=', value: 5 }],
-            narrative: 'A pedra passou a exigir as duas maos.',
+            narrative: 'A pedra passou a exigir as duas mãos.',
             effects: [
               {
                 kind: 'attrModifier',
@@ -764,24 +764,24 @@ export const ITEMS: ItemType[] = [
           {
             to: 'largada',
             on: ['ABANDONED'],
-            narrative: 'Voce largou a pedra e ela afundou um pouco no chao.',
+            narrative: 'Você largou a pedra e ela afundou um pouco no chão.',
           },
         ],
       },
       {
         id: 'pesada',
         name: 'Pedra Pesada',
-        description: 'Ela nao te deixa correr, e voce nao consegue largar.',
+        description: 'Ela não te deixa correr, e você não consegue largar.',
         tags: [TAGS.MINERAL, TAGS.PESADO, TAGS.INTERNO],
         grants: [
           { attribute: 'BODY', value: 10, note: 'ombros de quem carrega' },
-          { attribute: 'LUCK', value: -6, note: 'voce chega sempre depois' },
+          { attribute: 'LUCK', value: -6, note: 'você chega sempre depois' },
         ],
         transitions: [
           {
             to: 'largada',
             on: ['ABANDONED'],
-            narrative: 'Voce finalmente largou a pedra.',
+            narrative: 'Você finalmente largou a pedra.',
             effects: [{ kind: 'addKnowledge', id: 'peso_da_pedra' }],
           },
         ],
@@ -789,7 +789,7 @@ export const ITEMS: ItemType[] = [
       {
         id: 'largada',
         name: 'Pedra Largada',
-        description: 'Ficou onde voce deixou, mais funda a cada dia.',
+        description: 'Ficou onde você deixou, mais funda a cada dia.',
         tags: [TAGS.MINERAL, TAGS.ABANDONADO],
       },
     ],
@@ -805,32 +805,32 @@ export const ITEMS: ItemType[] = [
       {
         id: 'fechado',
         name: 'Olho Fechado',
-        description: 'Se mexe quando voce dorme.',
+        description: 'Se mexe quando você dorme.',
         tags: [TAGS.OLHO, TAGS.VIVO],
         transitions: [
           {
             to: 'aberto',
             on: ['USE', 'PHENOMENON', 'TICK'],
             conditions: [{ kind: 'attr', attribute: 'MIND', op: '>', value: 60 }],
-            narrative: 'O olho abriu e olhou para o mesmo lado que voce.',
+            narrative: 'O olho abriu e olhou para o mesmo lado que você.',
             effects: [{ kind: 'addMark', id: 'foi_observado' }],
           },
           {
             to: 'costurado',
             on: ['USE'],
             conditions: [{ kind: 'attr', attribute: 'INSTABILITY', op: '<', value: 20 }],
-            narrative: 'Voce costurou o olho. Ele agradeceu de algum jeito.',
+            narrative: 'Você costurou o olho. Ele agradeceu de algum jeito.',
           },
         ],
       },
       {
         id: 'aberto',
         name: 'Olho Aberto',
-        description: 'Ve na direcao em que voce nao esta olhando.',
+        description: 'Vê na direção em que você não está olhando.',
         tags: [TAGS.OLHO, TAGS.VIVO, TAGS.REFLEXO],
         grants: [
-          { attribute: 'MIND', value: 14, note: 'dois campos de visao' },
-          { attribute: 'ESSENCE', value: 5, note: 'ele tambem e visto' },
+          { attribute: 'MIND', value: 14, note: 'dois campos de visão' },
+          { attribute: 'ESSENCE', value: 5, note: 'ele também é visto' },
         ],
       },
       {
@@ -845,23 +845,23 @@ export const ITEMS: ItemType[] = [
 
   {
     id: 'chave_que_nao_deve_ser_usada',
-    name: 'Chave Que Nao Deve Ser Usada',
-    description: 'Ha um aviso gravado no cabo, em uma lingua que voce entende.',
+    name: 'Chave Que Não Deve Ser Usada',
+    description: 'Há um aviso gravado no cabo, em uma língua que você entende.',
     tags: [TAGS.CHAVE, TAGS.METAL, TAGS.DESCONHECIDO],
     initialState: 'guardada',
     states: [
       {
         id: 'guardada',
-        name: 'Chave Que Nao Deve Ser Usada',
-        description: 'Enquanto estiver guardada, voce esta bem.',
+        name: 'Chave Que Não Deve Ser Usada',
+        description: 'Enquanto estiver guardada, você está bem.',
         tags: [TAGS.CHAVE, TAGS.DESCONHECIDO],
         rules: ['nao_pode_morrer'],
-        grants: [{ attribute: 'ESSENCE', value: 6, note: 'ela protege enquanto nao e usada' }],
+        grants: [{ attribute: 'ESSENCE', value: 6, note: 'ela protege enquanto não é usada' }],
         transitions: [
           {
             to: 'usada',
             on: ['USE'],
-            narrative: 'Voce usou a chave. O aviso estava certo.',
+            narrative: 'Você usou a chave. O aviso estava certo.',
             effects: [
               { kind: 'addMark', id: 'atravessou_a_porta_errada' },
               { kind: 'attrBase', attribute: 'INSTABILITY', delta: 20 },
@@ -872,27 +872,27 @@ export const ITEMS: ItemType[] = [
             to: 'selada',
             on: ['IDLE', 'TICK'],
             conditions: [{ kind: 'itemCounter', counter: 'daysUnused', op: '>=', value: 12 }],
-            narrative: 'De tanto nao ser usada, a chave selou a propria fechadura.',
+            narrative: 'De tanto não ser usada, a chave selou a própria fechadura.',
           },
         ],
       },
       {
         id: 'selada',
         name: 'Chave Selada',
-        description: 'O aviso sumiu do cabo. Nao ha mais o que avisar.',
+        description: 'O aviso sumiu do cabo. Não há mais o que avisar.',
         tags: [TAGS.CHAVE, TAGS.SILENCIO],
         rules: ['nao_pode_morrer'],
         grants: [
-          { attribute: 'ESSENCE', value: 10, note: 'ela guarda o que nao aconteceu' },
+          { attribute: 'ESSENCE', value: 10, note: 'ela guarda o que não aconteceu' },
           { attribute: 'INSTABILITY', value: -4, note: 'nada passa por ela' },
         ],
       },
       {
         id: 'usada',
         name: 'Chave Usada',
-        description: 'Fria, comum, e agora inutil.',
+        description: 'Fria, comum, e agora inútil.',
         tags: [TAGS.CHAVE, TAGS.METAL, TAGS.VAZIO],
-        grants: [{ attribute: 'LUCK', value: -6, note: 'voce sabia' }],
+        grants: [{ attribute: 'LUCK', value: -6, note: 'você sabia' }],
       },
     ],
   },
@@ -900,14 +900,14 @@ export const ITEMS: ItemType[] = [
   {
     id: 'livro_sem_texto',
     name: 'Livro sem Texto',
-    description: 'Todas as paginas em branco, e a lombada gasta de tanto ser lido.',
+    description: 'Todas as páginas em branco, e a lombada gasta de tanto ser lido.',
     tags: [TAGS.PAPEL, TAGS.TEXTO, TAGS.VAZIO],
     initialState: 'branco',
     states: [
       {
         id: 'branco',
         name: 'Livro sem Texto',
-        description: 'Alguem leu isto muitas vezes.',
+        description: 'Alguém leu isto muitas vezes.',
         tags: [TAGS.PAPEL, TAGS.VAZIO],
         transitions: [
           {
@@ -928,17 +928,17 @@ export const ITEMS: ItemType[] = [
       {
         id: 'escrito',
         name: 'Livro Escrito',
-        description: 'O texto continua aparecendo, e nem sempre voce concorda com ele.',
+        description: 'O texto continua aparecendo, e nem sempre você concorda com ele.',
         tags: [TAGS.PAPEL, TAGS.TEXTO, TAGS.MEMORIA],
         grants: [{ attribute: 'MIND', value: 12, note: 'ele responde perguntas' }],
       },
       {
         id: 'lido',
         name: 'Livro Lido',
-        description: 'O texto que apareceu nao era para voce.',
+        description: 'O texto que apareceu não era para você.',
         tags: [TAGS.PAPEL, TAGS.TEXTO, TAGS.VIAJANTE],
         grants: [
-          { attribute: 'MIND', value: 6, note: 'voce leu por cima do ombro' },
+          { attribute: 'MIND', value: 6, note: 'você leu por cima do ombro' },
           { attribute: 'ESSENCE', value: 5, note: 'sobrou alguma coisa da leitura' },
         ],
       },
@@ -948,16 +948,16 @@ export const ITEMS: ItemType[] = [
   {
     id: 'fragmento_de_eclipse',
     name: 'Fragmento de Eclipse',
-    description: 'Um pedaco de sombra com borda quente.',
+    description: 'Um pedaço de sombra com borda quente.',
     tags: [TAGS.ECLIPSE, TAGS.SOMBRA, TAGS.CALOR],
     initialState: 'frio',
     states: [
       {
         id: 'frio',
         name: 'Fragmento de Eclipse',
-        description: 'Escurece um pouco o que esta ao redor.',
+        description: 'Escurece um pouco o que está ao redor.',
         tags: [TAGS.ECLIPSE, TAGS.SOMBRA],
-        grants: [{ attribute: 'ESSENCE', value: 10, note: 'sombra que nao depende de luz' }],
+        grants: [{ attribute: 'ESSENCE', value: 10, note: 'sombra que não depende de luz' }],
         transitions: [
           {
             to: 'aceso',
@@ -969,7 +969,7 @@ export const ITEMS: ItemType[] = [
             to: 'apagado',
             on: ['TICK'],
             conditions: [{ kind: 'itemCounter', counter: 'daysUnused', op: '>=', value: 9 }],
-            narrative: 'O fragmento esfriou e virou so uma mancha.',
+            narrative: 'O fragmento esfriou e virou só uma mancha.',
           },
         ],
       },
@@ -986,7 +986,7 @@ export const ITEMS: ItemType[] = [
       {
         id: 'apagado',
         name: 'Fragmento Apagado',
-        description: 'Uma mancha que suja a mao e nao sai.',
+        description: 'Uma mancha que suja a mão e não sai.',
         tags: [TAGS.SOMBRA, TAGS.MARCA],
         grants: [{ attribute: 'INSTABILITY', value: 4, note: 'a mancha continua ali' }],
       },
@@ -995,16 +995,16 @@ export const ITEMS: ItemType[] = [
 
   {
     id: 'radio_perdido',
-    name: 'Radio Perdido',
-    description: 'Sem pilha. Chia baixinho quando ninguem fala.',
+    name: 'Rádio Perdido',
+    description: 'Sem pilha. Chia baixinho quando ninguém fala.',
     tags: [TAGS.TRANSMISSAO, TAGS.SOM, TAGS.METAL, TAGS.VIAJANTE],
     traveler: true,
     initialState: 'mudo',
     states: [
       {
         id: 'mudo',
-        name: 'Radio Perdido',
-        description: 'So chiado, e o chiado tem ritmo.',
+        name: 'Rádio Perdido',
+        description: 'Só chiado, e o chiado tem ritmo.',
         tags: [TAGS.TRANSMISSAO, TAGS.SOM],
         transitions: [
           {
@@ -1021,37 +1021,37 @@ export const ITEMS: ItemType[] = [
             to: 'das_vozes',
             on: ['ENCOUNTER'],
             conditions: [{ kind: 'itemCounter', counter: 'transfers', op: '>=', value: 2 }],
-            narrative: 'Depois de passar por maos demais, o radio comecou a falar.',
+            narrative: 'Depois de passar por mãos demais, o rádio começou a falar.',
           },
         ],
       },
       {
         id: 'das_vozes',
-        name: 'Radio das Vozes',
-        description: 'Fala com as vozes de quem ja carregou o radio.',
+        name: 'Rádio das Vozes',
+        description: 'Fala com as vozes de quem já carregou o rádio.',
         tags: [TAGS.TRANSMISSAO, TAGS.SOM, TAGS.MEMORIA, TAGS.VIAJANTE],
         grants: [
-          { attribute: 'MIND', value: 10, note: 'sao muitas opinioes' },
-          { attribute: 'INSTABILITY', value: 6, note: 'nem todas sao de vivos' },
+          { attribute: 'MIND', value: 10, note: 'são muitas opiniões' },
+          { attribute: 'INSTABILITY', value: 6, note: 'nem todas são de vivos' },
         ],
         transitions: [
           {
             to: 'ultima_transmissao',
             on: ['ENCOUNTER', 'PHENOMENON'],
             conditions: [{ kind: 'itemCounter', counter: 'transfers', op: '>=', value: 4 }],
-            narrative: 'O radio disse uma frase final e voltou a chiar.',
+            narrative: 'O rádio disse uma frase final e voltou a chiar.',
             effects: [{ kind: 'addMark', id: 'escutou_a_segunda_voz' }],
           },
         ],
       },
       {
         id: 'ultima_transmissao',
-        name: 'A Ultima Transmissao',
-        description: 'Guardou uma frase e nao vai dizer de novo.',
+        name: 'A Última Transmissão',
+        description: 'Guardou uma frase e não vai dizer de novo.',
         tags: [TAGS.TRANSMISSAO, TAGS.MEMORIA, TAGS.SILENCIO, TAGS.VIAJANTE],
         grants: [
           { attribute: 'ESSENCE', value: 14, note: 'a frase continua ali dentro' },
-          { attribute: 'MIND', value: 6, note: 'voce lembra dela inteira' },
+          { attribute: 'MIND', value: 6, note: 'você lembra dela inteira' },
         ],
       },
     ],

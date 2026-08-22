@@ -51,8 +51,19 @@ test('todo pacto declara beneficio, custo e condicao', () => {
 
 test('toda reacao tem pista narrativa sem numeros', () => {
   for (const reaction of REACTIONS) {
-    assert.ok(reaction.clue.length > 10, `${reaction.id} sem pista`);
-    assert.ok(!/\d/.test(reaction.clue), `${reaction.id} entrega numero na pista: ${reaction.clue}`);
+    const clues = Array.isArray(reaction.clue) ? reaction.clue : [reaction.clue];
+    assert.ok(clues.length > 0, `${reaction.id} sem pista`);
+    for (const clue of clues) {
+      assert.ok(clue.length > 10, `${reaction.id} com pista curta demais`);
+      assert.ok(!/\d/.test(clue), `${reaction.id} entrega numero na pista: ${clue}`);
+    }
+  }
+});
+
+test('reacao que se repete tem mais de uma pista', () => {
+  for (const reaction of REACTIONS) {
+    if (reaction.once || reaction.cooldownDays === undefined || reaction.cooldownDays > 4) continue;
+    assert.ok(Array.isArray(reaction.clue), `${reaction.id} repete sempre a mesma frase`);
   }
 });
 

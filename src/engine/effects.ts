@@ -12,6 +12,15 @@ import { pushTimeline } from '../model/character.ts';
 import { createItemInstance, itemDisplayName, itemTags, recordHistory, recordMemory, setItemState } from '../model/item.ts';
 import { log, refreshContext, type EvalContext } from './context.ts';
 
+/** O jogador sente o dano; nao le o tipo do dano. */
+const DAMAGE_TEXT: Record<string, string> = {
+  CALOR: 'A pele queimou e demorou a esfriar.',
+  FRIO: 'O frio entrou e nao saiu junto com voce.',
+  PESADO: 'O corpo aguentou o baque, mas cobrou por ele.',
+  VIDRO: 'Alguma coisa cortou fundo e limpo.',
+  LUZ: 'A luz marcou onde bateu.',
+};
+
 function itemTagsOf(item: ItemInstance, context: EvalContext): string[] {
   return itemTags(item, context.registry);
 }
@@ -248,7 +257,7 @@ export function applyEffect(effect: Effect, context: EvalContext, sourceId = 'un
       // consultam depois ('damageType').
       context.trigger.damageType = effect.damageType;
       adjustBase(character.attributes, 'BODY', -effect.amount);
-      log(context, `Machucou (${effect.damageType.toLowerCase()}).`);
+      log(context, DAMAGE_TEXT[effect.damageType] ?? 'Doeu, e vai continuar doendo amanha.');
       if (character.attributes.BODY.base <= 0) {
         character.alive = false;
         log(context, 'O corpo nao aguentou.');

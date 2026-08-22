@@ -15,7 +15,7 @@ export const DEATH_OUTCOMES: EventOutcome[] = [
     valence: 'NEUTRAL',
     weight: 3,
     commonplace: true,
-    text: 'Voce acordou tres ruas adiante, sem uma das coisas que carregava.',
+    text: 'Você acordou três ruas adiante, sem uma das coisas que carregava.',
     effects: [
       { kind: 'loseRandomItem' },
       { kind: 'attrBase', attribute: 'BODY', delta: -5 },
@@ -26,7 +26,7 @@ export const DEATH_OUTCOMES: EventOutcome[] = [
     id: 'death_marked',
     valence: 'BANE',
     weight: 2,
-    text: 'Voce voltou, e alguma coisa voltou junto.',
+    text: 'Você voltou, e alguma coisa voltou junto.',
     effects: [
       { kind: 'attrBase', attribute: 'INSTABILITY', delta: 12 },
       { kind: 'addMark', id: 'foi_observado' },
@@ -48,11 +48,11 @@ export const DEATH_OUTCOMES: EventOutcome[] = [
     valence: 'BOON',
     weight: 1.5,
     luckWindow: { min: 25 },
-    text: 'A morte foi avaliada e recusada. Voce continuou de pe.',
+    text: 'A morte foi avaliada e recusada. Você continuou de pé.',
     effects: [
       { kind: 'addKnowledge', id: 'porta_que_nao_existia' },
       { kind: 'attrBase', attribute: 'LUCK', delta: -10 },
-      { kind: 'ledger', valence: 'BANE', inDays: 5, weight: 1, reason: 'a morte foi adiada, nao cancelada' },
+      { kind: 'ledger', valence: 'BANE', inDays: 5, weight: 1, reason: 'a morte foi adiada, não cancelada' },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const DEATH_OUTCOMES: EventOutcome[] = [
     valence: 'STRANGE',
     weight: 1.2,
     luckWindow: { min: -40, max: 40 },
-    text: 'Voce voltou antes de ter morrido, e as duas coisas ficaram registradas.',
+    text: 'Você voltou antes de ter morrido, e as duas coisas ficaram registradas.',
     effects: [
       { kind: 'addMark', id: 'morreu_antes_da_hora' },
       { kind: 'addLuckPattern', id: 'ASCENDING', sourceId: 'death_early' },

@@ -12,7 +12,7 @@ import { TAGS } from './tags.ts';
 export const RESONANCES: ResonanceDef[] = [
   {
     id: 'fenomeno_de_eclipse',
-    name: 'Fenomeno de Ressonancia: Eclipse',
+    name: 'Fenômeno de Ressonância: Eclipse',
     self: [{ kind: 'mark', id: 'cicatriz_solar' }],
     partner: [{ kind: 'partnerTag', tag: TAGS.REFLEXO }, { kind: 'partnerTag', tag: TAGS.SANGUE }],
     clue: 'A cicatriz esquentou e o reflexo do outro escureceu ao mesmo tempo.',
@@ -28,7 +28,7 @@ export const RESONANCES: ResonanceDef[] = [
     name: 'Dois Espelhos',
     self: [{ kind: 'mutation', id: 'olhos_espelhados' }],
     partner: [{ kind: 'partnerTag', tag: TAGS.REFLEXO }],
-    clue: 'Voces se olharam e cada um viu o outro devolvendo a mesma imagem.',
+    clue: 'Vocês se olharam e cada um viu o outro devolvendo a mesma imagem.',
     effectsSelf: [{ kind: 'addLuckPattern', id: 'MIRRORED', sourceId: 'dois_espelhos' }],
     effectsPartner: [{ kind: 'addKnowledge', id: 'reflexo_e_interno' }],
   },
@@ -37,20 +37,20 @@ export const RESONANCES: ResonanceDef[] = [
     name: 'Peso Partilhado',
     self: [{ kind: 'tag', tag: TAGS.PESADO }],
     partner: [{ kind: 'partnerTag', tag: TAGS.PESADO }],
-    clue: 'As duas coisas pesadas ficaram mais leves enquanto voces estavam perto.',
+    clue: 'As duas coisas pesadas ficaram mais leves enquanto vocês estavam perto.',
     effectsSelf: [
-      { kind: 'attrModifier', attribute: 'BODY', value: 6, source: 'ENCOUNTER', sourceId: 'peso_partilhado', note: 'alguem carregou junto', durationDays: 5 },
+      { kind: 'attrModifier', attribute: 'BODY', value: 6, source: 'ENCOUNTER', sourceId: 'peso_partilhado', note: 'alguém carregou junto', durationDays: 5 },
     ],
     effectsPartner: [
-      { kind: 'attrModifier', attribute: 'BODY', value: 6, source: 'ENCOUNTER', sourceId: 'peso_partilhado', note: 'alguem carregou junto', durationDays: 5 },
+      { kind: 'attrModifier', attribute: 'BODY', value: 6, source: 'ENCOUNTER', sourceId: 'peso_partilhado', note: 'alguém carregou junto', durationDays: 5 },
     ],
   },
   {
     id: 'transmissao_cruzada',
-    name: 'Transmissao Cruzada',
+    name: 'Transmissão Cruzada',
     self: [{ kind: 'tag', tag: TAGS.TRANSMISSAO }],
     partner: [{ kind: 'partnerTag', tag: TAGS.SOM }],
-    clue: 'O radio pegou a voz da outra pessoa antes dela falar.',
+    clue: 'O rádio pegou a voz da outra pessoa antes dela falar.',
     effectsSelf: [{ kind: 'addKnowledge', id: 'radio_transmite' }],
     effectsPartner: [{ kind: 'addMark', id: 'escutou_a_segunda_voz' }],
     permanent: true,

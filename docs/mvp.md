@@ -62,9 +62,16 @@ alta, e o desfecho de atravessa-la exige Sorte < -25. E o comportamento pedido
 na sec. 4, e e o tipo de coisa que gera a pergunta "espera, isso pode
 acontecer?".
 
+## O que ja da para jogar
+
+`jogo/anomalia.html`: uma pagina, sem rede, com save local. Explorar um dia por
+vez, usar e largar coisas, aceitar ou recusar pactos, ver perfil, historico dos
+objetos e linha de existencia. E o mesmo motor e o mesmo conteudo de `src/`,
+empacotados em um arquivo.
+
 ## O que nao esta no MVP
 
-- cliente mobile e arte;
+- app nativo empacotado e arte;
 - backend persistente (o contrato de autoridade esta em `ServerState`, mas nao
   ha banco, autenticacao ou fila);
 - transporte Bluetooth (a regra de proximidade esta implementada; o BLE e

@@ -54,9 +54,8 @@ npm run profile      # dois personagens, 14 dias, dois perfis diferentes
 
 ## O que NAO existe aqui (e por que)
 
-- **Cliente mobile (Android/iOS)** e **arte**: o nucleo e agnostico de
-  plataforma de proposito; a UI consome `renderProfile`/`renderTimeline` e os
-  mesmos tipos.
+- **App nativo (Android/iOS)** e **arte**: o jogo roda como pagina em qualquer
+  navegador (`jogo/anomalia.html`); o que falta e empacotar e ilustrar.
 - **Backend persistente**: `ServerState` (em `src/engine/encounters.ts`) define o
   contrato de autoridade e atomicidade que o backend precisa implementar; nao ha
   banco nem autenticacao.
@@ -65,6 +64,25 @@ npm run profile      # dois personagens, 14 dias, dois perfis diferentes
   e nao decide nada.
 - **Combate**: deliberadamente fora do MVP (sec. 21). O que existe e o modelo de
   dano por tipo (`damage`), que ja alimenta reacoes.
+
+## Jogar
+
+`jogo/anomalia.html` e o jogo: **um arquivo so**, sem servidor, sem instalacao e
+sem rede. Abra no navegador do celular ou do computador (no celular, "Adicionar
+a tela de inicio" deixa em tela cheia). O progresso fica salvo no proprio
+aparelho.
+
+O que da para fazer hoje: explorar a Cidade Cinzenta um dia por vez, usar,
+largar e recuperar coisas, aceitar ou recusar pactos, e acompanhar o perfil, o
+historico de cada objeto e a linha de existencia.
+
+```bash
+npm run build:game   # reconstroi jogo/anomalia.html a partir de src/
+npm run game         # constroi e serve em http://localhost:8080
+```
+
+O cliente nao tem copia paralela do jogo: ele importa o mesmo motor e o mesmo
+conteudo de `src/`, e o esbuild empacota tudo em uma pagina.
 
 ## Documento geral (site)
 

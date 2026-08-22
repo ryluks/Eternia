@@ -457,8 +457,11 @@ export interface ReactionDef {
   priority?: number;
   once?: boolean;
   cooldownDays?: number;
-  /** Pista narrativa em vez de numeros (Pilar 5). */
-  clue: string;
+  /**
+   * Pista narrativa em vez de numeros (Pilar 5). Reacoes que se repetem devem
+   * trazer variantes: ler a mesma frase todo dia mata o misterio.
+   */
+  clue: string | string[];
   effects: Effect[];
   /** Conhecimento desbloqueado quando o jogador percebe a reacao. */
   revealsKnowledge?: string;

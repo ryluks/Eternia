@@ -67,6 +67,12 @@ export function createWorld(regionId: string): WorldState {
   return { day: 1, timeOfDay: 'DAY', weather: 'CLEAR', regionId };
 }
 
+/** Sorteia hora e clima do dia. Exportado porque o cliente joga o mesmo dia. */
+export function rollWorld(world: WorldState, rng: Rng): void {
+  world.timeOfDay = weightedPick(rng, TIME_OF_DAY) ?? 'DAY';
+  world.weather = weightedPick(rng, WEATHER) ?? 'CLEAR';
+}
+
 export interface DayReport {
   day: number;
   weather: Weather;
@@ -96,8 +102,7 @@ export function advanceDay(options: {
 
   world.day += 1;
   character.day = world.day;
-  world.timeOfDay = weightedPick(rng, TIME_OF_DAY) ?? 'DAY';
-  world.weather = weightedPick(rng, WEATHER) ?? 'CLEAR';
+  rollWorld(world, rng);
 
   const journal: JournalEntry[] = [];
   const reactions: FiredReaction[] = [];

@@ -11,10 +11,14 @@
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "divergence": "node src/tools/divergence.ts",
-    "profile": "node src/tools/profile-demo.ts"
+    "profile": "node src/tools/profile-demo.ts",
+    "build:game": "node scripts/build-game.mjs",
+    "game": "node scripts/build-game.mjs && python3 -m http.server -d jogo 8080"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.62.1",
+    "typescript": "^5.9.0"
   }
 }
