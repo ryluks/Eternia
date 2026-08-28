@@ -72,9 +72,18 @@ sem rede. Abra no navegador do celular ou do computador (no celular, "Adicionar
 a tela de inicio" deixa em tela cheia). O progresso fica salvo no proprio
 aparelho.
 
-O que da para fazer hoje: explorar a Cidade Cinzenta um dia por vez, usar,
-largar e recuperar coisas, aceitar ou recusar pactos, e acompanhar o perfil, o
-historico de cada objeto e a linha de existencia.
+**O laco:** cada dia tem duas acoes. Voce escolhe **para onde ir** (ruas,
+predios, estacao, becos, mercado, tuneis, terreno vazio), o lugar oferece um
+gancho, e voce decide **como agir** - cada caminho mostra o risco e, antes de
+resolver, quais possibilidades cabem ali para a sua Sorte. Insistir abre o
+extremo dos dois lados; e assim que se chega no que quase ninguem viu. Gastando
+um fragmento da para **empurrar a propria Sorte** por um dia, para qualquer um
+dos lados, e ver o espaco de possibilidades mudar na hora. Quando as acoes
+acabam, voce dorme: pactos cobram, itens mudam de estado, reacoes acontecem.
+
+Fora disso: usar, largar e recuperar coisas (o que fica no chao vira outra
+coisa), aceitar ou recusar pactos, e acompanhar o perfil, o historico de cada
+objeto e a linha de existencia.
 
 ```bash
 npm run build:game   # reconstroi jogo/anomalia.html a partir de src/

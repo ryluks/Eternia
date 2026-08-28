@@ -8,7 +8,7 @@
 import { ATTRIBUTES, type AttributeId, type CharacterState, type ItemInstance } from '../model/types.ts';
 import { characterCondition, computeCharacterAttributes } from '../model/character.ts';
 import { itemDisplayName, itemTags, visibleHistory } from '../model/item.ts';
-import { GameSession, SAVE_KEY, type LogDay } from './session.ts';
+import { GameSession, SAVE_KEY, type ChoiceOption, type LogDay } from './session.ts';
 import {
   ATTRIBUTE_LABEL,
   LUCK_PATTERN_LABEL,
@@ -25,6 +25,10 @@ type Tab = 'cidade' | 'voce' | 'coisas' | 'historia';
 let session: GameSession;
 let tab: Tab = 'cidade';
 const openHistories = new Set<string>();
+/** Resultado da ultima acao, mostrado em destaque ate o jogador seguir. */
+let lastResult: string[] | null = null;
+/** Escolha em resolucao: segura a tela por um instante antes do desfecho. */
+let resolving: ChoiceOption | null = null;
 
 // --- utilitarios de DOM ----------------------------------------------------
 
@@ -86,6 +90,14 @@ function renderHud(): void {
     el('span', 'hud-sep', '·'),
     el('span', 'hud-env', `${timeLabel(world.timeOfDay)}, ${weatherLabel(world.weather)}`),
   );
+
+  const actions = el('span', 'hud-actions');
+  for (let i = 0; i < 2; i += 1) {
+    actions.append(el('i', i < session.actionsLeft ? 'pip on' : 'pip'));
+  }
+  actions.append(el('span', 'hud-actions-label', session.actionsLeft > 0 ? 'ações hoje' : 'dia acabado'));
+  hud.append(el('span', 'hud-sep', '·'), actions);
+  hud.append(el('span', 'hud-sep', '·'), el('span', 'hud-frag', `${session.fragments} frag`));
 }
 
 // --- tela: cidade ----------------------------------------------------------
@@ -142,20 +154,165 @@ function renderLogDay(entry: LogDay): HTMLElement {
   return block;
 }
 
-function renderCidade(root: HTMLElement): void {
-  renderOffers(root);
+const RISK_KEY = (risk: number): 'baixo' | 'medio' | 'alto' =>
+  risk < 0.25 ? 'baixo' : risk < 0.6 ? 'medio' : 'alto';
+const RISK_TEXT: Record<'baixo' | 'medio' | 'alto', string> = {
+  baixo: 'risco baixo',
+  medio: 'risco médio',
+  alto: 'risco alto',
+};
 
-  const act = el('div', 'act');
-  act.append(
-    button('Explorar a cidade', 'btn btn-big', () => {
-      session.explore();
+function hintChips(hints: readonly { valence: string; text: string }[]): HTMLElement {
+  const box = el('div', 'hints');
+  for (const hint of hints) {
+    box.append(el('span', `hint hint-${hint.valence.toLowerCase()}`, hint.text));
+  }
+  return box;
+}
+
+/** O gancho do lugar e o que da para fazer com ele. */
+function renderEvent(root: HTMLElement): void {
+  const pending = session.pending;
+  if (!pending) return;
+
+  const card = el('article', 'event');
+  card.append(el('p', 'event-intro', pending.intro));
+
+  if (resolving) {
+    const waiting = el('div', 'resolving');
+    waiting.append(el('div', 'resolving-label', `Você ${resolving.label.toLowerCase()}...`));
+    waiting.append(hintChips(resolving.hints));
+    card.append(waiting);
+    root.append(card);
+    return;
+  }
+
+  root.append(card);
+  const choices = session.choices();
+  for (const choice of choices) {
+    const option = el('div', 'choice');
+    const head = el('div', 'choice-head');
+    head.append(
+      button(choice.label, 'btn btn-choice', () => {
+        resolving = choice;
+        render();
+        const reveal = (): void => {
+          const lines = session.act(choice.id);
+          resolving = null;
+          lastResult = lines.length > 0 ? lines : ['Nada aconteceu.'];
+          save();
+          render();
+        };
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) reveal();
+        else window.setTimeout(reveal, 850);
+      }),
+    );
+    const riskKey = RISK_KEY(choice.risk);
+    head.append(el('span', `risk risk-${riskKey}`, RISK_TEXT[riskKey]));
+    option.append(head);
+    if (choice.detail) option.append(el('p', 'choice-detail', choice.detail));
+    option.append(hintChips(choice.hints));
+    root.append(option);
+  }
+
+  if (session.canPushLuck()) {
+    const push = el('div', 'push');
+    push.append(el('p', 'push-label', 'Você pode gastar um fragmento e empurrar a sua Sorte por hoje. As possibilidades mudam.'));
+    const row = el('div', 'row');
+    row.append(
+      button('Empurrar para a sorte', 'btn btn-small', () => {
+        session.pushLuck('SORTE');
+        save();
+        render();
+      }),
+      button('Empurrar para o avesso', 'btn btn-small btn-quiet', () => {
+        session.pushLuck('AVESSO');
+        save();
+        render();
+      }),
+    );
+    push.append(row);
+    root.append(push);
+  }
+
+  const away = el('div', 'row');
+  away.append(
+    button('Dar meia-volta', 'btn btn-small btn-quiet', () => {
+      session.walkAway();
+      save();
+      render();
+    }),
+  );
+  root.append(away);
+}
+
+/** Para onde ir hoje. */
+function renderMap(root: HTMLElement): void {
+  const visited = session.visitedToday();
+  root.append(el('p', 'prompt', session.actionsLeft > 0 ? 'Para onde você vai?' : 'O dia acabou.'));
+
+  if (session.actionsLeft > 0) {
+    const grid = el('div', 'places');
+    for (const place of session.locations()) {
+      const card = el('button', 'place');
+      card.append(el('span', 'place-name', place.name));
+      if (place.hint) card.append(el('span', 'place-hint', place.hint));
+      if (visited.includes(place.id)) card.append(el('span', 'place-mark', 'você esteve aqui hoje'));
+      card.addEventListener('click', () => {
+        const result = session.visit(place.id);
+        if (!result.found) lastResult = [result.intro];
+        save();
+        render();
+        window.scrollTo({ top: 0 });
+      });
+      grid.append(card);
+    }
+    root.append(grid);
+  }
+
+  const night = el('div', 'act');
+  night.append(
+    button(session.actionsLeft > 0 ? 'Encerrar o dia' : 'Dormir', 'btn btn-big', () => {
+      const lines = session.sleep();
+      lastResult = lines.length > 0 ? lines : ['A noite passou sem nada.'];
       save();
       render();
       window.scrollTo({ top: 0 });
     }),
   );
-  act.append(el('p', 'act-hint', 'Um dia passa. O que você carrega passa junto.'));
-  root.append(act);
+  night.append(
+    el(
+      'p',
+      'act-hint',
+      session.actionsLeft > 0
+        ? 'Dormir agora joga fora o que sobrou do dia.'
+        : 'Pactos cobram, coisas mudam de estado, e amanhã o clima é outro.',
+    ),
+  );
+  root.append(night);
+}
+
+function renderCidade(root: HTMLElement): void {
+  renderOffers(root);
+
+  if (lastResult) {
+    const block = el('article', 'result');
+    for (const line of lastResult) block.append(el('p', 'day-line', line));
+    const actions = el('div', 'row');
+    actions.append(
+      button('Continuar', 'btn btn-primary', () => {
+        lastResult = null;
+        render();
+      }),
+    );
+    block.append(actions);
+    root.append(block);
+  } else if (session.pending) {
+    renderEvent(root);
+  } else {
+    renderMap(root);
+  }
 
   if (session.state.ground.length > 0) {
     root.append(section('Deixado por aqui'));
@@ -415,6 +572,8 @@ function renderHistoria(root: HTMLElement): void {
       if (!window.confirm('Recomeçar apaga este personagem para sempre. Continuar?')) return;
       session = new GameSession(undefined, session.registry);
       openHistories.clear();
+      lastResult = null;
+      resolving = null;
       save();
       tab = 'cidade';
       render();

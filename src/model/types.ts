@@ -341,6 +341,8 @@ export interface LocationDef {
   id: string;
   name: string;
   tags: Tag[];
+  /** Uma linha sobre o lugar. E o que o jogador le antes de decidir ir. */
+  hint?: string;
 }
 
 export interface RegionDef {
@@ -469,6 +471,8 @@ export interface ReactionDef {
 
 export interface EventOutcome {
   id: string;
+  /** Desfecho so possivel para esta escolha. Sem isso, vale para qualquer uma. */
+  choice?: string;
   valence: Valence;
   weight: number;
   /** Janela de Sorte: fora dela o resultado nao e apenas improvavel, e impossivel. */
@@ -480,10 +484,32 @@ export interface EventOutcome {
   conditions?: Condition[];
 }
 
+/**
+ * O que o jogador pode fazer diante de um evento (sec. 4/14).
+ *
+ * O risco nao e so "chance de dar errado": ele muda QUAIS desfechos conseguem
+ * acontecer. Insistir abre o extremo dos dois lados - e e assim que se encontra
+ * o que ninguem viu.
+ */
+export interface EventChoice {
+  id: string;
+  label: string;
+  /** Uma linha dizendo o que essa escolha significa, sem numeros. */
+  detail?: string;
+  conditions?: Condition[];
+  /** 0 = cauteloso, 1 = imprudente. */
+  risk?: number;
+  /** Custo imediato de escolher, antes do desfecho. */
+  effects?: Effect[];
+}
+
 export interface EventDef {
   id: string;
   name: string;
   regionId: string;
+  /** Onde isso acontece. Sem isso, pode acontecer em qualquer lugar da regiao. */
+  locationId?: string;
+  choices?: EventChoice[];
   conditions?: Condition[];
   weight?: number;
   intro: string;

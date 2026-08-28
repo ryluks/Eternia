@@ -29,6 +29,12 @@ export interface Situation {
   /** 0 = tudo bem, 1 = beira do desastre. Usado por Sorte Ascendente. */
   pressure: number;
   day: number;
+  /**
+   * Vies por valencia, multiplicado no peso. E como o risco de uma escolha
+   * entra na conta: arriscar aumenta o peso do extremo, nao a "chance de dar
+   * errado".
+   */
+  bias?: Partial<Record<Valence, number>>;
 }
 
 export interface LuckResolution<T> {
@@ -111,6 +117,7 @@ export function resolveLuck<T>(
 
   const weighted = pool.map((possibility) => {
     let weight = possibility.weight * valenceBias(possibility.valence, luckValue);
+    weight *= situation.bias?.[possibility.valence] ?? 1;
 
     if (hasPattern(luckState, 'ASCENDING')) {
       // Quanto pior a situacao, mais o improvavel favoravel se torna possivel.

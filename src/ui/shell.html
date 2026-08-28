@@ -213,6 +213,108 @@ header {
 .stat-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .danger { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 
+/* --- acoes do dia (HUD) --- */
+
+.hud-actions { display: inline-flex; align-items: center; gap: 0.3rem; }
+.pip { width: 7px; height: 7px; border: 1px solid var(--line-strong); display: inline-block; }
+.pip.on { background: var(--accent); border-color: var(--accent); }
+.hud-actions-label { margin-left: 0.25rem; }
+
+/* --- mapa da regiao --- */
+
+.prompt {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin: 0.2rem 0 0.2rem;
+}
+.places { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+@media (min-width: 30rem) { .places { grid-template-columns: 1fr 1fr; } }
+.place {
+  appearance: none;
+  text-align: left;
+  background: var(--ground-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  cursor: pointer;
+  font: inherit;
+}
+.place:hover { border-color: var(--accent); }
+.place:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.place-name { font-family: var(--serif); font-size: 1.08rem; }
+.place-hint { font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
+.place-mark {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 0.2rem;
+}
+
+/* --- gancho e escolhas --- */
+
+.event { border: 1px solid var(--line-strong); background: var(--ground-2); padding: 1rem 1.1rem; }
+.event-intro { font-family: var(--serif); font-size: 1.12rem; line-height: 1.5; margin: 0; }
+.choice { border: 1px solid var(--line); padding: 0.8rem 0.9rem 0.9rem; background: var(--ground-2); }
+.choice-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.btn-choice { text-align: left; flex: 1 1 auto; }
+.choice-detail { font-size: 0.88rem; color: var(--ink-2); margin: 0.5rem 0 0; }
+.risk {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.risk-medio { color: var(--inst); }
+.risk-alto { color: var(--body); }
+
+.hints { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
+.hint {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line-strong);
+  padding: 0.2rem 0.45rem;
+  color: var(--ink-2);
+}
+.hint-boon { color: var(--luck); border-color: color-mix(in oklab, var(--luck) 45%, var(--line-strong)); }
+.hint-bane { color: var(--body); border-color: color-mix(in oklab, var(--body) 45%, var(--line-strong)); }
+.hint-strange { color: var(--ess); border-color: color-mix(in oklab, var(--ess) 45%, var(--line-strong)); }
+.hint-neutral { color: var(--ink-3); }
+
+.resolving { margin-top: 0.9rem; }
+.resolving-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resolving .hint { animation: flicker 0.5s steps(2, end) infinite alternate; }
+  .resolving .hint:nth-child(2) { animation-delay: 0.12s; }
+  .resolving .hint:nth-child(3) { animation-delay: 0.24s; }
+  .resolving .hint:nth-child(4) { animation-delay: 0.36s; }
+}
+@keyframes flicker { from { opacity: 0.25; } to { opacity: 1; } }
+
+.push { border: 1px dashed var(--line-strong); padding: 0.8rem 0.9rem; }
+.push-label { font-size: 0.86rem; color: var(--ink-2); margin: 0; }
+.push .row { margin-top: 0.6rem; }
+.hud-frag { color: var(--ink-3); }
+
+/* --- resultado --- */
+
+.result { border: 1px solid var(--accent); background: var(--ground-2); padding: 1rem 1.1rem 0.8rem; }
+.result .day-line:last-of-type { margin-bottom: 0.2rem; }
+
 /* --- abas --- */
 
 #tabs {
